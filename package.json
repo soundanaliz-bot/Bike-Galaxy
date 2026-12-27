@@ -4,6 +4,7 @@
   "description": "Bike Galaxy",
   "scripts": {
     "web": "node build.mjs",
+    "pages": "node build.mjs && node -e \"require('fs').copyFileSync('dist/index.html','docs/index.html')\"",
     "app": "node build.mjs app",
     "android": "node build.mjs app && cap sync android",
     "ios": "node build.mjs app && cap sync ios"

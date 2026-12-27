@@ -8,7 +8,9 @@ Mobil bisiklet yarışı oyunu: 28 parkur, 21 bisiklet, garajda özelleştirme, 
 
 ## Oyna
 
-`bike-galaxy-oyun.html` dosyasını indirip tarayıcıda aç. Kurulum gerekmez.
+**[Oyunu hemen oyna](https://soundanaliz-bot.github.io/Bike-Galaxy/)**: telefonda ve bilgisayarda tarayıcıdan açılır.
+
+İnternetsiz oynamak için `bike-galaxy-oyun.html` dosyasını indirip tarayıcıda aç.
 
 ## Kontroller
 
@@ -34,6 +36,7 @@ npx cap sync          # android ve ios projelerine aktar
 ## Klasörler
 
 - `src/`: oyun kodu
+- `docs/`: yayındaki oyun sayfası (`npm run pages` ile yenilenir)
 - `assets/`: görseller
 - `android/`, `ios/`: mağaza projeleri
 - `magaza/`: mağaza görselleri
