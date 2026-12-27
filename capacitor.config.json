@@ -1,0 +1,13 @@
+{
+  "appId": "com.bikegalaxy.game",
+  "appName": "Bike Galaxy",
+  "webDir": "www",
+  "backgroundColor": "#ffffff",
+  "zoomEnabled": false,
+  "ios": { "contentInset": "never", "scrollEnabled": false },
+  "plugins": {
+    "SystemBars": { "hidden": true, "insetsHandling": "css", "initialViewportFitValueHint": "cover" },
+    "SplashScreen": { "launchAutoHide": false, "launchShowDuration": 0, "backgroundColor": "#ffffff", "showSpinner": false, "androidScaleType": "CENTER_CROP" },
+    "NativePurchases": { "autoFinishTransactions": false }
+  }
+}

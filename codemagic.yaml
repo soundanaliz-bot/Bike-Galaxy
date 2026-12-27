@@ -1,0 +1,59 @@
+# Bulutta derleme (codemagic.io). iOS için Mac gerekir; bu dosya Mac'i olmayanlar içindir.
+# Kendi bilgilerin: keystore adı, App Store Connect bağlantı adı ve APP_STORE_APPLE_ID.
+workflows:
+  android:
+    name: Google Play
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      android_signing:
+        - bikegalaxy_keystore
+      node: 24
+      java: 21
+    scripts:
+      - name: Paketleri kur
+        script: npm ci
+      - name: Oyunu derle ve Android projesine kopyala
+        script: npm run android
+      - name: AAB derle
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
+          cd android && chmod +x gradlew && ./gradlew bundleRelease
+    artifacts:
+      - android/app/build/outputs/**/*.aab
+      - android/app/build/outputs/**/mapping.txt
+  ios:
+    name: App Store
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: bikegalaxy
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.bikegalaxy.game
+      vars:
+        APP_STORE_APPLE_ID: "0000000000" # App Store Connect'te uygulamayı açınca verilen numara
+      node: 24
+      xcode: latest # Capacitor 9 için Xcode 27 veya üstü
+    scripts:
+      - name: Paketleri kur
+        script: npm ci
+      - name: Oyunu derle ve iOS projesine kopyala
+        script: npm run ios
+      - name: İmza ayarları
+        script: xcode-project use-profiles --project ios/App/App.xcodeproj
+      - name: Sürüm numarası
+        script: |
+          LAST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          cd ios/App && agvtool new-version -all $((${LAST:-0} + 1))
+      - name: IPA derle
+        script: xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false

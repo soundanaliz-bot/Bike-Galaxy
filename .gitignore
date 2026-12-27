@@ -1,0 +1,20 @@
+node_modules/
+dist/
+www/
+_mb.mjs
+mocktest/
+android/key.properties
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+android/.gradle/
+android/app/build/
+android/build/
+
+# 65 MB: yalnizca kucuk kopya depoda
+bike-galaxy-tanitim.mp4
+
+# cap sync yeniden uretir
+ios/App/CapApp-SPM/symlinks/
