@@ -154,6 +154,8 @@ export const D = {
   'Engel geçildi': ['Obstacle cleared', 'Hindernis geschafft', 'Obstacle franchi', 'Obstáculo superado', 'Ostacolo superato'],
   'Kıl payı!': ['Close call!', 'Haarscharf!', 'De justesse !', '¡Por los pelos!', 'Per un pelo!'],
   'Viraj ustası': ['Corner master', 'Kurvenprofi', 'As du virage', 'Maestro de curvas', 'Re delle curve'],
+  'Gizli yol!': ['Secret path!', 'Geheimweg!', 'Passage secret !', '¡Camino secreto!', 'Passaggio segreto!'],
+  'Köprü açılıyor!': ['Bridge opening!', 'Brücke öffnet sich!', 'Le pont s’ouvre !', '¡El puente se abre!', 'Il ponte si apre!'],
   'Halka': ['Ring', 'Ring', 'Anneau', 'Aro', 'Anello'],
   '+1 elmas': ['+1 diamond', '+1 Diamant', '+1 diamant', '+1 diamante', '+1 diamante'],
   'Mükemmel iniş!': ['Perfect landing!', 'Perfekte Landung!', 'Atterrissage parfait !', '¡Aterrizaje perfecto!', 'Atterraggio perfetto!'],
